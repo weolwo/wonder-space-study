@@ -1,0 +1,286 @@
+/* Title screen. The sisters and their surroundings are live, rendered by the game camera. */
+#gui-jie[data-mode='home'] .gj-weather,
+#gui-jie[data-mode='home'] .gj-brand,
+#gui-jie[data-mode='fly'] [data-cmd='weather3'],
+#gui-jie[data-twin] [data-cmd='weather3'],
+#gui-jie:not([data-mode='home']) .g-stars {
+  display: none;
+}
+#gui-jie[data-mode='home'] .gj-top {
+  justify-content: flex-end;
+  z-index: 3;
+}
+#gui-jie[data-mode='home']::after {
+  background:
+    linear-gradient(90deg, #081326ed, #10182d98 28%, #09122924 53%, transparent 68%),
+    linear-gradient(0deg, #140d20a8, transparent 24%);
+}
+#gui-jie[data-mode='home'] .gj-hero {
+  --unit: min(1vw, 1.75vh);
+  inset: 50% auto auto 23.5%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  animation: none;
+  gap: calc(2.6 * var(--unit));
+  z-index: 2;
+  width: max-content;
+}
+#gui-jie .g-logo {
+  width: calc(29 * var(--unit));
+  height: calc(16.2 * var(--unit));
+  position: relative;
+  text-align: center;
+  color: #fff3ce;
+  isolation: isolate;
+}
+#gui-jie .g-logo svg {
+  position: absolute;
+  width: 107%;
+  height: 100%;
+  left: -3.5%;
+  top: -10%;
+  z-index: -1;
+  filter: drop-shadow(0 0 7px #ffcc6a4d);
+}
+#gui-jie .g-logo h1 {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  line-height: 1.07;
+  height: 82%;
+  font:
+    400 calc(10.8 * var(--unit))/1 STXingkai,
+    '华文行楷',
+    KaiTi,
+    'Kaiti SC',
+    var(--serif);
+  text-shadow:
+    0 0 26px #ffc36636,
+    0 4px 14px #23142387;
+  letter-spacing: 0.009em;
+}
+#gui-jie .g-logo h1 span:first-child {
+  transform: translateY(-0.025em) rotate(-4deg);
+}
+#gui-jie .g-logo h1 span + span {
+  transform: translateY(0.07em);
+}
+#gui-jie .g-sub {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.67em;
+  font: 600 calc(1.72 * var(--unit))/1.2 var(--serif);
+  letter-spacing: 0.48em;
+  text-indent: 0.48em;
+  color: #ffe6af;
+}
+#gui-jie .g-sub:before,
+#gui-jie .g-sub:after {
+  content: '';
+  width: 3.2em;
+  height: 0.27em;
+  background: linear-gradient(90deg, transparent, #ffdf99);
+  clip-path: polygon(0 43%, 90% 36%, 94% 0, 100% 50%, 94% 100%, 90% 64%, 0 57%);
+}
+#gui-jie .g-sub:after {
+  transform: scaleX(-1);
+}
+#gui-jie .g-modes {
+  display: grid;
+  gap: calc(1.05 * var(--unit));
+  width: calc(22.8 * var(--unit));
+}
+#gui-jie .g-modes button {
+  --point: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+  clip-path: var(--point);
+  background: #ffdf9d;
+  min-height: 0;
+  height: calc(5.54 * var(--unit));
+  min-width: 0;
+  isolation: isolate;
+  position: relative;
+  justify-content: flex-start;
+  padding: 0 12%;
+  gap: calc(1.56 * var(--unit));
+  color: #402e25;
+  text-shadow: none;
+}
+#gui-jie .g-modes button:before,
+#gui-jie .g-modes button:after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--point);
+  background: linear-gradient(116deg, #ffdf9e, #fff8de 62%, #ffeabd);
+  z-index: -2;
+}
+#gui-jie .g-modes button:after {
+  inset: 4px 9%;
+  border-block: 1px solid #9b6b303b;
+  background: none;
+  z-index: -1;
+  clip-path: none;
+}
+#gui-jie .g-modes button + button {
+  color: #fff1d5;
+  text-shadow: 0 1px 3px #67102e;
+}
+#gui-jie .g-modes button + button:before {
+  background: linear-gradient(110deg, #601430, #af2d44 53%, #701e35);
+}
+#gui-jie .g-modes button + button:after {
+  border-color: #ffc48644;
+}
+#gui-jie .g-modes svg {
+  width: calc(2.35 * var(--unit));
+  height: auto;
+  filter: none;
+  stroke-width: 1.35;
+}
+#gui-jie .g-modes button span {
+  display: grid;
+  justify-items: start;
+  gap: calc(0.38 * var(--unit));
+}
+#gui-jie .g-modes strong {
+  font: 700 calc(1.58 * var(--unit))/1.1 var(--serif);
+  letter-spacing: 0.135em;
+}
+#gui-jie .g-modes small {
+  font-size: calc(0.9 * var(--unit));
+  opacity: 0.83;
+  letter-spacing: 0.08em;
+}
+#gui-jie .g-modes button i {
+  margin-left: auto;
+  width: calc(0.58 * var(--unit));
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  outline: 1px solid;
+  outline-offset: 3px;
+  background: currentColor;
+}
+#gui-jie .g-modes button:is(:hover, :focus-visible) {
+  transform: translateX(0.45em);
+  filter: brightness(1.15);
+}
+#gui-jie[data-mode='home'] .gj-actions {
+  display: flex;
+  gap: calc(1.48 * var(--unit));
+  align-items: center;
+  justify-content: center;
+}
+#gui-jie[data-mode='home'] .gj-actions button {
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  min-height: 32px;
+  height: auto;
+  font-size: calc(1.025 * var(--unit));
+  gap: 0.4em;
+  letter-spacing: 0.07em;
+}
+#gui-jie[data-mode='home'] .gj-actions svg {
+  width: 1.14em;
+  height: 1.14em;
+  color: #ffdfa3;
+}
+.g-stars {
+  position: absolute;
+  inset: 0;
+}
+.g-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe6aa;
+  box-shadow: 0 0 8px 2px #ffd78ac7;
+  animation: glimmer linear infinite;
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.87;
+  }
+  to {
+    transform: translate(29px, -22vh) scale(0.7);
+  }
+}
+@media (max-aspect-ratio: 14/10) {
+  #gui-jie[data-mode='home'] .gj-hero {
+    --unit: min(1.32vw, 1.75vh);
+    left: 22.5%;
+  }
+}
+@media (max-aspect-ratio: 104/100) {
+  #gui-jie[data-mode='home']::after {
+    background: linear-gradient(0deg, #0a0f20fa 0%, #11152ccb 26%, transparent 62%);
+  }
+  #gui-jie[data-mode='home'] .gj-hero {
+    --unit: min(2.8vw, 1.24vh);
+    inset: auto 0 max(3vh, env(safe-area-inset-bottom));
+    transform: none;
+    margin: auto;
+    gap: 1.29vh;
+  }
+  #gui-jie[data-mode='home'] .g-modes {
+    width: calc(28 * var(--unit));
+    gap: 1vh;
+  }
+  #gui-jie[data-mode='home'] .g-modes button {
+    height: calc(6.5 * var(--unit));
+  }
+  #gui-jie[data-mode='home'] .g-modes strong {
+    font-size: calc(1.92 * var(--unit));
+  }
+  #gui-jie[data-mode='home'] .g-modes small {
+    font-size: calc(1.11 * var(--unit));
+  }
+  #gui-jie[data-mode='home'] .gj-actions button {
+    font-size: calc(1.38 * var(--unit));
+  }
+}
+#gui-jie[data-mode='walk']:not([data-twin]) [data-cmd='weather3'] {
+  color: #ffdfda;
+  opacity: 1;
+}
+#gui-jie[data-mode='walk']:not([data-twin]) [data-cmd='weather3'] svg {
+  color: #ff8892;
+  filter: drop-shadow(0 0 4px #ff3546);
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  #gui-jie[data-mode='home'] .gj-hero {
+    --unit: min(1.25vw, 2.08vh);
+    gap: 2.1vh;
+  }
+  #gui-jie[data-mode='home'] .g-modes strong {
+    font-size: max(13px, calc(1.65 * var(--unit)));
+  }
+  #gui-jie[data-mode='home'] .g-modes small {
+    font-size: max(9px, calc(1.05 * var(--unit)));
+  }
+  #gui-jie[data-mode='home'] .g-modes {
+    width: min(33vw, 52vh);
+  }
+  #gui-jie[data-mode='home'] .g-modes button {
+    height: min(13vh, 8vw);
+  }
+  #gui-jie[data-mode='home'] .gj-actions button {
+    font-size: clamp(10px, 1.45vw, 13px);
+  }
+}
+@media (max-width: 850px) {
+  #gui-jie[data-mode='walk']:not([data-twin]) [data-cmd='weather3'] span {
+    display: inline;
+  }
+}

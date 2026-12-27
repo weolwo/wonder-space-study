@@ -1,0 +1,251 @@
+#gui-jie .gj-split {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+#gui-jie[data-twin] .gj-split {
+  display: block;
+  pointer-events: none;
+}
+#gui-jie[data-twin] .gj-group,
+#gui-jie[data-twin] .gj-acts,
+#gui-jie[data-twin] .gj-intro,
+#gui-jie[data-twin] .gj-stick {
+  display: none !important;
+}
+#gui-jie .gj-half {
+  position: absolute;
+  inset: 0 50% 0 0;
+}
+#gui-jie .gj-half + .gj-half {
+  inset: 0 0 0 50%;
+  border-left: 2px solid #f1dfbbad;
+  box-shadow: -2px 0 6px #0f172a27;
+}
+#gui-jie .gj-duodesc {
+  position: absolute;
+  bottom: max(18px, var(--below));
+  left: clamp(16px, 3vw, 48px);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+#gui-jie .gj-duodesc b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    700 17px 'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-shadow: 0 2px 8px #071834bd;
+}
+#gui-jie .gj-duodesc b i {
+  height: 37px;
+  width: 37px;
+  border-radius: 50%;
+  border: 1.5px solid #f7d99b;
+  background-size: cover;
+  background-color: #ffefd2;
+  box-shadow: 0 2px 9px #0e213364;
+}
+#gui-jie .gj-half + .gj-half .gj-duodesc b i {
+  border-color: #e2efff;
+}
+#gui-jie .gj-duodesc b span {
+  color: #ffe3ab;
+  font: 700 14px system-ui;
+}
+#gui-jie .gj-half + .gj-half .gj-duodesc b span {
+  color: #c9e7ff;
+}
+#gui-jie .gj-duokeys {
+  display: flex;
+  gap: 1vw;
+  color: #fff9ea;
+  font-weight: 500;
+  font-size: clamp(11.5px, 1.05vw, 16px);
+}
+#gui-jie .gj-duokeys > span {
+  white-space: nowrap;
+}
+#gui-jie .gj-duokeys strong {
+  color: #ffe0a1;
+  letter-spacing: 0.06em;
+}
+#gui-jie .gj-half + .gj-half .gj-duokeys strong {
+  color: #d9edff;
+}
+#gui-jie .gj-duotouch {
+  display: none;
+}
+#gui-jie[data-twin] .gj-top,
+#gui-jie[data-twin] .gj-weather,
+#gui-jie[data-twin] .gj-stop {
+  z-index: 15;
+}
+#gui-jie[data-twin] .gj-stop {
+  z-index: 20;
+}
+#gui-jie .gj-half:before {
+  content: '';
+  background: linear-gradient(transparent, rgba(3, 18, 34, 0.6));
+  position: absolute;
+  height: clamp(94px, 20%, 162px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+#gui-jie[data-twin] .gj-top {
+  z-index: 18;
+}
+#gui-jie[data-twin] .gj-weather {
+  z-index: 19;
+}
+@media (max-width: 1160px) and (min-height: 520px) {
+  #gui-jie[data-mode='home'] .gj-actions {
+    gap: 8px;
+  }
+  #gui-jie[data-mode='home'] .gj-action {
+    font-size: 14px;
+    min-height: 46px;
+    padding: 0 15px;
+    gap: 6px;
+  }
+}
+@media (max-width: 930px) and (min-height: 520px) {
+  #gui-jie[data-mode='home'] .gj-weather {
+    right: 50%;
+    bottom: 26px;
+    transform: translateX(50%);
+  }
+  #gui-jie[data-mode='home'] .gj-hero {
+    bottom: 95px;
+    left: 5vw;
+    right: 5vw;
+    text-align: center;
+  }
+  #gui-jie[data-mode='home'] .gj-actions {
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) and (min-height: 510px) {
+  #gui-jie[data-mode='home'] .gj-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(116px, 148px));
+    gap: 9px;
+  }
+}
+@media (max-height: 519px) {
+  #gui-jie[data-mode='home'] .gj-action {
+    font-size: 12px !important;
+    padding: 0 11px !important;
+    min-height: 36px;
+    gap: 5px;
+  }
+  #gui-jie[data-mode='home'] .gj-actions {
+    gap: 7px;
+  }
+}
+@media (max-height: 519px) and (max-width: 799px) {
+  #gui-jie[data-mode='home'] .gj-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(113px, 123px));
+    gap: 7px;
+  }
+  #gui-jie[data-mode='home'] .gj-hero {
+    bottom: 21px;
+    left: 22px;
+  }
+}
+@media (max-width: 940px) {
+  #gui-jie .gj-duokeys > span:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #gui-jie .gj-half {
+    inset: 0 0 50% 0;
+  }
+  #gui-jie .gj-half + .gj-half {
+    inset: 50% 0 0 0;
+    border: 0;
+    border-top: 2px solid #efe0c5bd;
+  }
+}
+@media (pointer: coarse) {
+  #gui-jie .gj-duotouch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 17px;
+    right: 17px;
+  }
+  #gui-jie .gj-duodesc {
+    bottom: 100px;
+    left: 20px;
+    gap: 3px;
+  }
+  #gui-jie .gj-duokeys {
+    display: none;
+  }
+  #gui-jie .gj-duodesc b {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #gui-jie .gj-duodesc b i {
+    width: 26px;
+    height: 26px;
+  }
+  #gui-jie .gj-duodesc b span {
+    font-size: 12px;
+  }
+  #gui-jie .gj-pairpad {
+    height: 75px;
+    width: 75px;
+    border-radius: 50%;
+    background: #0c1a2996;
+    touch-action: none;
+    pointer-events: auto;
+    display: grid;
+    place-content: center;
+    border: 1px solid #f6f0d8b5;
+  }
+  #gui-jie .gj-pairpad i {
+    border-radius: 100%;
+    width: 33px;
+    height: 33px;
+    background: #fff9e5de;
+  }
+  #gui-jie .gj-pairactions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    pointer-events: auto;
+  }
+  #gui-jie .gj-half button {
+    color: #fffef2;
+    background: #101b2fbb;
+    border-radius: 50%;
+    font-size: 17px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #fff8e587;
+    min-height: 40px;
+  }
+  #gui-jie .gj-half button svg {
+    width: 19px;
+    height: 19px;
+  }
+  #gui-jie .gj-half button[data-cmd^='jump'] {
+    background: #fff5de;
+    color: #132639;
+  }
+  #gui-jie .gj-half button[aria-pressed='true'] {
+    background: #813744;
+    color: #ffe0aa;
+  }
+}

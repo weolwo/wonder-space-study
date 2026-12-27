@@ -1,0 +1,1102 @@
+#gui-jie {
+  --ink: #fffaf1;
+  --sun: #ffe0a3;
+  --pad: clamp(20px, 4.35vw, 90px);
+  --top: clamp(19px, 4.3vh, 48px);
+  --below: clamp(24px, 6.8vh, 76px);
+  --serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  font:
+    400 15px/1.4 'Noto Sans SC',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+  z-index: 30;
+  overflow: hidden;
+  text-shadow: 0 2px 7px #100b1b8a;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.48s ease;
+}
+#gui-jie * {
+  box-sizing: border-box;
+}
+#gui-jie [hidden] {
+  display: none !important;
+}
+#gui-jie svg {
+  height: 20px;
+  width: 20px;
+  flex: none;
+  display: block;
+  filter: drop-shadow(0 1px 2px #12121b4d);
+}
+#gui-jie button {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  line-height: 1.15;
+  cursor: pointer;
+  text-shadow: inherit;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+  min-height: 40px;
+  transition:
+    color 0.18s,
+    background 0.24s,
+    transform 0.22s,
+    border-color 0.22s,
+    opacity 0.25s;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+#gui-jie button:focus-visible,
+#gui-jie input:focus-visible {
+  outline: 2px solid #ffe4a2;
+  outline-offset: 5px;
+}
+#gui-jie button:active {
+  transform: scale(0.96);
+}
+#gui-jie::before,
+#gui-jie::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#gui-jie::before {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 26, 41, 0.4),
+    transparent 19%,
+    transparent 72%,
+    rgba(10, 18, 32, 0.38)
+  );
+}
+#gui-jie::after {
+  background:
+    radial-gradient(ellipse 64% 52% at 0 97%, rgba(8, 18, 34, 0.67), transparent),
+    linear-gradient(to top, rgba(6, 13, 29, 0.24), transparent 27%);
+  transition: opacity 0.45s;
+}
+#gui-jie:not([data-mode='home'])::after {
+  opacity: 0;
+}
+#gui-jie[data-mode='film']::before {
+  background: linear-gradient(180deg, #0b142761, transparent 21%, transparent 68%, #070d1e9c);
+}
+#gui-jie[data-dim] {
+  opacity: 0;
+}
+#gui-jie[data-dim] * {
+  pointer-events: none !important;
+}
+#gui-jie .gj-top,
+#gui-jie .gj-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: max(var(--pad), env(safe-area-inset-left));
+  right: max(var(--pad), env(safe-area-inset-right));
+}
+#gui-jie .gj-top {
+  top: max(var(--top), env(safe-area-inset-top));
+}
+#gui-jie .gj-brand {
+  font: 500 19px var(--serif);
+  letter-spacing: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#gui-jie .gj-brand svg {
+  width: 35px;
+  height: 35px;
+  color: var(--sun);
+}
+#gui-jie .gj-pack {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#gui-jie .gj-icon {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: #16203942;
+  border: 1px solid #fff5e443;
+  backdrop-filter: blur(9px);
+}
+#gui-jie .gj-icon svg {
+  width: 18px;
+  height: 18px;
+}
+#gui-jie .gj-hero {
+  position: absolute;
+  left: max(var(--pad), env(safe-area-inset-left));
+  bottom: max(calc(var(--below) + 2px), env(safe-area-inset-bottom));
+  animation: gj-rise 1s 0.08s both;
+}
+#gui-jie h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.125em;
+  font: 600 clamp(66px, 7.2vw, 126px)/1.2 var(--serif);
+  margin: 0 0 0.42em -0.055em;
+  color: #fffaf0;
+  text-shadow:
+    0 4px 23px #090f214f,
+    0 2px 8px #10182c40;
+}
+#gui-jie .gj-title em {
+  display: block;
+  font-style: normal;
+}
+#gui-jie h1 em:nth-child(2) {
+  position: relative;
+}
+#gui-jie h1 em:nth-child(2)::before {
+  content: '';
+  position: absolute;
+  top: 13%;
+  left: 40%;
+  width: 0.15em;
+  height: 0.15em;
+  background: var(--sun);
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  animation: gj-star 4.8s ease-in-out infinite;
+}
+@keyframes gj-rise {
+  from {
+    opacity: 0.04;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gj-star {
+  50% {
+    opacity: 0.46;
+    transform: translateY(-5px) scale(0.69);
+  }
+}
+#gui-jie .gj-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#gui-jie .gj-action {
+  border-radius: 99px;
+  letter-spacing: 0.09em;
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 53px;
+  padding: 0 24px;
+  border: 1px solid #fff6e592;
+  background: #1024373b;
+  backdrop-filter: blur(8px);
+}
+#gui-jie .gj-watch {
+  background: #fff8e9;
+  color: #293740;
+  text-shadow: none;
+  border-color: #fff8e9;
+  box-shadow: 0 6px 24px #091b292b;
+}
+#gui-jie .gj-watch svg {
+  filter: none;
+  margin-left: -3px;
+}
+#gui-jie .gj-watch small {
+  border-left: 1px solid #263d4840;
+  margin-left: 4px;
+  padding-left: 13px;
+  letter-spacing: 0.05em;
+  font:
+    500 12px/1.1 system-ui,
+    sans-serif;
+}
+#gui-jie .gj-weather {
+  position: absolute;
+  bottom: max(var(--below), calc(env(safe-area-inset-bottom) + 16px));
+  right: max(var(--pad), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 28px);
+  background: #12233363;
+  border: 1px solid #fff5dd44;
+  border-radius: 50px;
+  padding: 2px 23px;
+  backdrop-filter: blur(12px);
+}
+#gui-jie .gj-weather button {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  gap: 7px;
+  opacity: 0.8;
+  position: relative;
+  height: 45px;
+}
+#gui-jie .gj-weather button[aria-pressed='true'] {
+  opacity: 1;
+  color: var(--sun);
+}
+#gui-jie .gj-weather svg {
+  width: 18px;
+  height: 18px;
+}
+#gui-jie .gj-weather button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  bottom: 2px;
+  background: currentColor;
+  width: 18px;
+}
+#gui-jie .gj-nav {
+  position: absolute;
+  right: max(var(--pad), env(safe-area-inset-right));
+  top: 48%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+}
+#gui-jie .gj-nav button {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  gap: 14px;
+  min-height: 44px;
+  text-shadow:
+    0 1px 4px #081827,
+    0 2px 9px #081827;
+  font-weight: 500;
+}
+#gui-jie .gj-nav button::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #fff6df99;
+  box-shadow: 0 1px 4px #061729aa;
+}
+#gui-jie .gj-nav button[aria-current='true'] {
+  color: var(--sun);
+}
+#gui-jie .gj-nav button[aria-current='true']::after {
+  background: var(--sun);
+  outline: 1px solid var(--sun);
+  outline-offset: 3px;
+}
+#gui-jie .gj-row {
+  bottom: max(var(--below), calc(env(safe-area-inset-bottom) + 15px));
+  gap: 23px;
+  pointer-events: auto;
+}
+#gui-jie .gj-clock {
+  font:
+    13px/1.3 system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#gui-jie input {
+  background: none;
+  appearance: none;
+  min-width: 32px;
+  flex: 1;
+  min-height: 28px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--sun);
+  touch-action: none;
+}
+#gui-jie input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--sun) var(--progress), #ffffff6b var(--progress));
+  border-radius: 3px;
+}
+#gui-jie input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #fff7df;
+}
+#gui-jie input::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--sun) var(--progress), #ffffff6b var(--progress));
+}
+#gui-jie input::-moz-range-thumb {
+  border: 0;
+  background: #fff7df;
+  border-radius: 100%;
+}
+#gui-jie .gj-row button {
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  min-width: 28px;
+}
+#gui-jie .gj-help {
+  position: absolute;
+  left: max(var(--pad), env(safe-area-inset-left));
+  bottom: max(var(--below), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#gui-jie .gj-tip {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: min(55vw, 570px);
+  gap: 8px 19px;
+  font-size: 14px;
+  background: #14203577;
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  padding: 13px 18px;
+}
+#gui-jie .gj-tip b {
+  font-weight: 500;
+  color: var(--sun);
+  margin-right: 0.5em;
+}
+#gui-jie .gj-stick,
+#gui-jie .gj-height,
+#gui-jie .gj-touch {
+  display: none;
+}
+#gui-jie .gj-flash {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.07em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#gui-jie .gj-flash span {
+  background: #0a192c66;
+  padding: 9px 19px;
+  border-radius: 40px;
+}
+#gui-jie .gj-flash.gj-show {
+  opacity: 1;
+}
+@media (hover: hover) {
+  #gui-jie button:hover {
+    color: #ffe0aa;
+    opacity: 1;
+  }
+  #gui-jie .gj-icon:hover,
+  #gui-jie .gj-action:hover {
+    background: #18243399;
+    border-color: #fff3d3c9;
+  }
+  #gui-jie .gj-watch:hover {
+    color: #1b2d3d;
+    background: #fff;
+  }
+}
+@media (pointer: coarse) {
+  #gui-jie .gj-stick,
+  #gui-jie .gj-height {
+    display: flex;
+    position: absolute;
+    bottom: calc(var(--below) + 71px);
+  }
+  #gui-jie .gj-stick {
+    pointer-events: auto;
+    touch-action: none;
+    left: max(var(--pad), env(safe-area-inset-left));
+    width: 98px;
+    height: 98px;
+    background: #0a203551;
+    border: 1px solid #fdf5e27d;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  #gui-jie .gj-stick i {
+    width: 40px;
+    height: 40px;
+    background: #fffae5ad;
+    border-radius: 50%;
+    display: block;
+    pointer-events: none;
+    box-shadow: 0 5px 10px #12233442;
+  }
+  #gui-jie .gj-height {
+    right: max(var(--pad), env(safe-area-inset-right));
+    gap: 7px;
+    flex-direction: column;
+  }
+  #gui-jie .gj-height button {
+    touch-action: none;
+  }
+  #gui-jie .gj-height button + button svg {
+    transform: rotate(180deg);
+  }
+  #gui-jie .gj-nav {
+    top: 38%;
+  }
+  #gui-jie .gj-tip {
+    position: absolute;
+    bottom: 165px;
+    width: max-content;
+    max-width: min(75vw, 300px);
+  }
+  #gui-jie .gj-keys {
+    display: none;
+  }
+  #gui-jie .gj-touch {
+    display: block;
+  }
+}
+@media (max-width: 790px), (max-height: 520px) {
+  #gui-jie {
+    --top: 17px;
+    --below: 21px;
+    --pad: 20px;
+  }
+  #gui-jie .gj-brand {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+  #gui-jie .gj-brand svg {
+    width: 27px;
+    height: 27px;
+  }
+  #gui-jie .gj-pack {
+    gap: 7px;
+  }
+  #gui-jie .gj-icon {
+    width: 37px;
+    height: 37px;
+    min-height: 37px;
+  }
+  #gui-jie .gj-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  #gui-jie .gj-weather {
+    padding: 0 15px;
+    gap: 17px;
+  }
+  #gui-jie .gj-weather button {
+    font-size: 13px;
+    min-height: 40px;
+    height: 40px;
+  }
+  #gui-jie .gj-action {
+    font-size: 14px;
+    min-height: 48px;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  #gui-jie .gj-actions {
+    gap: 10px;
+  }
+  #gui-jie .gj-row {
+    gap: 10px;
+  }
+  #gui-jie .gj-clock {
+    font-size: 11px;
+  }
+  #gui-jie .gj-tip {
+    position: absolute;
+    bottom: 55px;
+    width: 55vw;
+  }
+  #gui-jie .gj-watch small {
+    padding-left: 9px;
+    margin-left: 0;
+  }
+  #gui-jie h1 {
+    font-size: clamp(50px, 9.2vw, 76px);
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #gui-jie .gj-hero {
+    left: 0;
+    right: 0;
+    bottom: calc(111px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  #gui-jie h1 {
+    justify-content: center;
+    font-size: clamp(61px, 16vw, 92px);
+    gap: 0.19em;
+    margin: 0 0 0.4em;
+  }
+  #gui-jie .gj-actions {
+    justify-content: center;
+  }
+  #gui-jie[data-mode='home'] .gj-weather {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  #gui-jie::after {
+    background: linear-gradient(to top, #0b152c9c, transparent 48%);
+  }
+  #gui-jie .gj-tip {
+    bottom: 178px;
+    width: 68vw;
+  }
+  #gui-jie .gj-row button span {
+    display: none;
+  }
+  #gui-jie .gj-nav button {
+    min-height: 37px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  #gui-jie .gj-top {
+    left: 12px;
+    right: 12px;
+  }
+  #gui-jie .gj-action {
+    padding: 0 12px;
+  }
+  #gui-jie .gj-watch small,
+  #gui-jie .gj-brand svg {
+    display: none;
+  }
+  #gui-jie .gj-weather {
+    padding: 0 8px;
+    gap: 10px;
+  }
+}
+@media (max-height: 540px) {
+  #gui-jie .gj-nav {
+    top: 49%;
+    right: calc(var(--pad) + 60px);
+  }
+  #gui-jie .gj-nav button {
+    min-height: 31px;
+    font-size: 12px;
+  }
+  #gui-jie .gj-stick,
+  #gui-jie .gj-height {
+    bottom: 78px;
+  }
+  #gui-jie .gj-tip {
+    bottom: 118px;
+    left: 107px;
+    width: 44vw;
+  }
+  #gui-jie .gj-hero {
+    bottom: 25px;
+  }
+  #gui-jie h1 {
+    font-size: 50px;
+    margin-bottom: 17px;
+  }
+}
+@media (max-width: 639px) and (orientation: landscape) {
+  #gui-jie .gj-watch small,
+  #gui-jie[data-mode='home'] .gj-weather button span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gui-jie,
+  #gui-jie * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#gui-jie[data-mode='walk'] {
+  --pad: clamp(16px, 3.45vw, 62px);
+  --top: clamp(16px, 3.66vh, 38px);
+  --below: clamp(21px, 4.27vh, 56px);
+}
+#gui-jie[data-mode='walk'] > .gj-group,
+#gui-jie[data-mode='walk'] > .gj-acts,
+#gui-jie[data-mode='walk'] > .gj-top,
+#gui-jie[data-mode='walk'] > .gj-weather,
+#gui-jie[data-mode='walk'] > .gj-stick {
+  transition: opacity 0.32s;
+}
+#gui-jie[data-arrival][data-mode='walk'] > div {
+  opacity: 0;
+}
+#gui-jie[data-arrival] * {
+  pointer-events: none !important;
+}
+#gui-jie .gj-entry {
+  letter-spacing: 0.17em;
+}
+#gui-jie .gj-entry svg {
+  width: 23px;
+  height: 23px;
+}
+#gui-jie .gj-title {
+  isolation: isolate;
+}
+#gui-jie .gj-home-note {
+  font: 500 clamp(14px, 1.41vw, 24px)/1.63 var(--serif);
+  opacity: 0.962;
+  letter-spacing: 0.18em;
+  margin: 0 0 1.18em 0.132em;
+}
+#gui-jie .gj-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#gui-jie[data-mode='walk'] .gj-top {
+  z-index: 2;
+}
+#gui-jie[data-mode='walk'] .gj-weather {
+  left: 50%;
+  transform: translateX(-50%);
+  right: auto;
+  bottom: auto;
+  top: var(--top);
+  height: 43px;
+  margin: 0;
+}
+#gui-jie[data-mode='walk'] .gj-weather button {
+  height: 40px;
+}
+#gui-jie .gj-mapgo {
+  border: 1px solid #fff6df6e;
+  background: #071f37a1;
+  border-radius: 29px;
+  backdrop-filter: blur(12px);
+  padding: 0 17px;
+  font-size: 15px;
+  color: #fffbed;
+}
+#gui-jie [data-cmd='mappable'] svg {
+  color: #ffdc90;
+}
+#gui-jie .gj-stop {
+  position: absolute;
+  top: calc(var(--top) + 54px);
+  left: calc(var(--pad) + 55px);
+  display: grid;
+  padding: 9px;
+  gap: 2px;
+  min-width: 185px;
+  border-radius: 15px;
+  background: #061b30e0;
+  border: 1px solid #e9c37880;
+  backdrop-filter: blur(17px);
+  pointer-events: auto;
+}
+#gui-jie .gj-stop button {
+  border-radius: 8px;
+  justify-content: flex-start;
+  padding: 0 13px;
+  gap: 12px;
+  min-height: 43px;
+  font:
+    500 15px 'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+#gui-jie .gj-stop button span {
+  font: italic 16px Georgia;
+  color: #ffe1a1;
+}
+#gui-jie .gj-stop button:hover,
+#gui-jie .gj-stop button[aria-current='true'] {
+  background: #f2d89b24;
+  color: #ffe2a9;
+}
+#gui-jie .gj-group,
+#gui-jie .gj-acts,
+#gui-jie .gj-intro {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  bottom: max(var(--below), calc(env(safe-area-inset-bottom) + 14px));
+}
+#gui-jie .gj-group {
+  left: var(--pad);
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+#gui-jie .oj-avatar {
+  height: 52px;
+  border-radius: 40px;
+  padding: 3px 13px 3px 3px;
+  background: #0b1c2f97;
+  backdrop-filter: blur(16px);
+  color: #fffcf2;
+  border: 1px solid #fff9e35e;
+  text-shadow: 0 1px 3px #050d18a3;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 11px;
+  letter-spacing: 0.085em;
+}
+#gui-jie .oj-avatar i {
+  width: 44px;
+  height: 44px;
+  display: block;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  border: 1px solid #fff7df82;
+}
+#gui-jie .oj-avatar b {
+  font: 500 12px/19px system-ui;
+  width: 18px;
+  background: #e7eef02d;
+  color: #fffdf3;
+  border-radius: 4px;
+}
+#gui-jie .oj-avatar[aria-pressed='true'] {
+  text-shadow: none;
+  border-color: #ffeac0;
+  background: linear-gradient(100deg, #ead2a5, #fff6dc 33%);
+  color: #142d3b;
+  box-shadow: 0 5px 15px #1122363d;
+}
+#gui-jie .oj-avatar[aria-pressed='true'] b {
+  background: #6f54382e;
+  color: #684b28;
+}
+#gui-jie .oj-avatar[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  border-left: 6px solid #fff3bb;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  filter: drop-shadow(0 1px 2px #17253785);
+}
+#gui-jie .gj-acts {
+  right: var(--pad);
+}
+#gui-jie .gj-acts button,
+#gui-jie[data-mode='walk'] .gj-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 100%;
+  display: grid;
+  place-content: center;
+  background: #10273c9d;
+  border: 1px solid #fff8e967;
+  backdrop-filter: blur(15px);
+  padding: 0;
+  color: #fffdf2;
+}
+#gui-jie .gj-acts button.gj-hop {
+  width: 52px;
+  height: 52px;
+  background: #ffedc9c9;
+  color: #1d3646;
+  border: 2px solid #fff6e7cc;
+}
+#gui-jie .gj-hop svg {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+#gui-jie .gj-intro {
+  bottom: max(calc(var(--below) + 3px), env(safe-area-inset-bottom));
+  left: 50%;
+  gap: 20px;
+  transform: translateX(-50%);
+  background: #0e203498;
+  border: 1px solid #faf2e238;
+  border-radius: 34px;
+  padding: 13px 23px;
+  font:
+    14px 'Microsoft YaHei',
+    sans-serif;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+#gui-jie .gj-intro b {
+  color: #ffe1a2;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  margin-right: 7px;
+}
+#gui-jie .gj-taptip {
+  display: none;
+}
+#gui-jie .gj-acts button:hover,
+#gui-jie .gj-mapgo:hover {
+  border-color: #ffe2a5;
+  color: #ffe0a3;
+  box-shadow: 0 4px 19px #091e344d;
+}
+#gui-jie .gj-acts .gj-hop:hover {
+  color: #1e2832;
+  background: #fff8ed;
+}
+#gui-jie[data-cat] [data-cmd='hello'] {
+  background: #f7d387;
+  color: #421824;
+  border-color: #fff2c5;
+  box-shadow: 0 0 14px #ffbe5c90;
+}
+#gui-jie[data-postcard] > *:not(.gj-snap) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#gui-jie[data-postcard] * {
+  pointer-events: none !important;
+}
+#gui-jie .gj-snap {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #f9ebca80, #fff6e9);
+  opacity: 0;
+}
+#gui-jie .gj-snap.show {
+  animation: photo 0.48s ease backwards;
+}
+@keyframes photo {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+#gui-jie button[data-cmd='crest'][aria-pressed='true'] {
+  background: #8b233e;
+  color: #ffdda0;
+  border-color: #ffc89b;
+}
+#gui-jie[data-mode='walk'] .gj-flash {
+  top: 22%;
+}
+@media (min-width: 1080px) {
+  #gui-jie .gj-intro {
+    bottom: auto;
+    top: calc(var(--top) + 56px);
+  }
+}
+@media (max-width: 1199px) {
+  #gui-jie[data-mode='home'] .gj-weather button span {
+    display: none;
+  }
+  #gui-jie .gj-intro {
+    bottom: calc(var(--below) + 127px);
+    padding: 10px 18px;
+    gap: 15px;
+  }
+}
+@media (max-width: 850px) {
+  #gui-jie[data-mode='walk'] .gj-weather button span {
+    display: none;
+  }
+  #gui-jie .gj-stop {
+    left: var(--pad);
+  }
+  #gui-jie[data-mode='walk'] .gj-weather {
+    gap: 11px;
+    height: 39px;
+  }
+  #gui-jie .gj-mapgo,
+  #gui-jie[data-mode='walk'] .gj-icon {
+    font-size: 14px;
+  }
+  #gui-jie .gj-act {
+    gap: 6px;
+  }
+  #gui-jie[data-mode='walk'] .gj-icon {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+  #gui-jie .gj-mapgo {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  #gui-jie .oj-avatar {
+    height: 42px;
+    padding-right: 11px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  #gui-jie .oj-avatar i {
+    width: 35px;
+    height: 35px;
+  }
+  #gui-jie .oj-avatar b {
+    display: none;
+  }
+  #gui-jie .gj-actions .gj-action {
+    padding: 0 14px;
+    font-size: 14px;
+    min-height: 43px;
+  }
+}
+@media (pointer: coarse), (max-width: 680px) {
+  #gui-jie .gj-actions {
+    gap: 7px;
+  }
+  #gui-jie .gj-actions .gj-action {
+    font-size: 13px;
+    min-height: 40px;
+    height: 44px;
+    gap: 7px;
+    padding: 0 13px;
+  }
+  #gui-jie .gj-actions svg {
+    height: 17px;
+    width: 17px;
+  }
+  #gui-jie .gj-group {
+    flex-direction: row;
+    align-items: center;
+  }
+  #gui-jie .oj-avatar[aria-pressed='true']::after {
+    display: none;
+  }
+  #gui-jie .gj-acts {
+    gap: 8px;
+    max-width: 142px;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+  }
+  #gui-jie .gj-acts button {
+    width: 39px;
+    height: 39px;
+  }
+  #gui-jie .gj-intro span {
+    display: none;
+  }
+  #gui-jie .gj-intro .gj-taptip {
+    display: flex;
+  }
+  #gui-jie .gj-intro {
+    bottom: auto;
+    top: calc(var(--top) + 57px);
+    font-size: 13px;
+  }
+  #gui-jie .gj-acts button.gj-hop {
+    height: 45px;
+    width: 45px;
+  }
+  #gui-jie .gj-stick {
+    bottom: calc(var(--below) + 56px);
+  }
+}
+@media (max-width: 580px) {
+  #gui-jie[data-mode='walk'] .gj-weather {
+    top: calc(var(--top) + 54px);
+  }
+  #gui-jie .gj-intro {
+    top: auto;
+    bottom: calc(var(--below) + 179px);
+  }
+  #gui-jie .gj-taptip {
+    white-space: normal;
+    line-height: 1.6;
+    text-align: center;
+  }
+  #gui-jie .gj-stop {
+    top: calc(var(--top) + 109px);
+  }
+  #gui-jie .gj-home-note {
+    margin: 0 0 15px;
+    letter-spacing: 0.09em;
+  }
+  #gui-jie[data-mode='home'] .gj-weather button span {
+    display: inline;
+  }
+  #gui-jie[data-mode='home'] .gj-weather {
+    gap: 12px;
+    padding: 1px 14px;
+  }
+}
+@media (max-width: 580px) {
+  #gui-jie .gj-intro {
+    bottom: auto;
+    top: calc(var(--top) + 113px);
+    min-width: 268px;
+    justify-content: center;
+  }
+  #gui-jie .gj-taptip {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  #gui-jie .gj-acts {
+    max-width: 102px;
+  }
+  #gui-jie .oj-avatar {
+    gap: 0;
+    padding: 2.5px;
+  }
+  #gui-jie .oj-avatar span {
+    display: none;
+  }
+  #gui-jie[data-mode='home'] .gj-weather button span {
+    display: none;
+  }
+  #gui-jie .gj-actions .gj-action {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 5px;
+    letter-spacing: 0.015em;
+  }
+}
+@media (max-height: 485px) and (orientation: landscape) {
+  #gui-jie .gj-actions {
+    justify-content: flex-start;
+  }
+  #gui-jie[data-mode='home'] .gj-weather {
+    right: 18px;
+    left: auto;
+    transform: none;
+    bottom: 26px;
+    gap: 11px;
+    padding: 0 13px;
+  }
+  #gui-jie .gj-hero {
+    left: 3.5vw;
+    right: auto;
+    bottom: 24px;
+  }
+  #gui-jie .gj-home-note {
+    display: none;
+  }
+  #gui-jie .gj-actions .gj-action {
+    font-size: 12.5px;
+  }
+  #gui-jie .gj-intro {
+    display: none;
+  }
+  #gui-jie .gj-stop {
+    top: 60px;
+    max-height: calc(100vh - 128px);
+    overflow: auto;
+  }
+}

@@ -1,0 +1,648 @@
+#gui-jie[data-twin] :is([data-cmd='swim'], [data-cmd='lake']),
+#gui-jie:not([data-mode='walk']) .b-shore,
+#gui-jie:is([data-book], [data-twin], [data-water]) .b-shore,
+#gui-jie[data-water]
+  :is(
+    .b-buttons,
+    .b-combo,
+    .b-skill,
+    .b-reticle,
+    .b-boss,
+    .gj-weather,
+    .gj-acts,
+    .gj-act,
+    .gj-intro,
+    .gj-stop,
+    [data-cmd='eye']
+  ),
+#gui-jie:not([data-water]) .b-water,
+#gui-jie:not([data-battle]) :is(.b-vitals, [data-fight='peace'], .b-reticle) {
+  display: none !important;
+}
+#gui-jie[data-water] {
+  --pad: clamp(18px, 3vw, 54px);
+  --top: clamp(18px, 3vh, 36px);
+  --below: clamp(18px, 4vh, 50px);
+}
+#gui-jie[data-water] .gj-top {
+  justify-content: flex-end;
+}
+#gui-jie[data-water]::before {
+  background: linear-gradient(180deg, #04162592, transparent 25%, transparent 74%, #08183378);
+}
+#gui-jie[data-book] .gj-top,
+#gui-jie[data-book] .gj-group {
+  pointer-events: none;
+}
+#gui-jie .b-hud {
+  --radius: clamp(93px, 8.2vw, 145px);
+  pointer-events: none;
+}
+#gui-jie .b-goal {
+  gap: 18px;
+  align-items: center;
+}
+#gui-jie .b-radar {
+  width: var(--radius);
+  height: var(--radius);
+  border-radius: 50%;
+  position: relative;
+  background: #343040;
+  box-shadow:
+    0 0 0 2px #ffe2acd9,
+    0 0 0 6px #23162696,
+    0 4px 16px #160e26b0;
+}
+#gui-jie .b-radar canvas {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0.94;
+}
+#gui-jie .b-radar b,
+#gui-jie :is(.b-shore, .b-water) kbd {
+  font: 600 12px system-ui;
+  background: #ffe9bf;
+  color: #372835;
+  text-shadow: none;
+  min-width: 19px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+#gui-jie .b-radar b {
+  position: absolute;
+  bottom: 2px;
+  right: 1px;
+}
+#gui-jie .b-ledger {
+  display: grid;
+  gap: 5px;
+  align-self: flex-start;
+  margin-top: calc(var(--radius) * 0.1);
+  text-shadow:
+    0 2px 4px #1a0a22,
+    0 0 5px #22091d;
+}
+.b-near {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #ffe1b3;
+}
+#gui-jie .b-help {
+  top: calc(var(--top) + var(--radius) * 0.62);
+  left: calc(var(--pad) + var(--radius) + 18px);
+}
+#gui-jie .b-help button {
+  border-radius: 25px;
+  min-height: 28px;
+  font-size: 12px;
+  padding: 3px 8px;
+  background: #11142d75;
+}
+#gui-jie .b-help {
+  gap: 6px;
+}
+.b-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fffbe2b5;
+  box-shadow: 0 0 3px #2a1439;
+}
+#gui-jie[data-cursor] .b-reticle {
+  display: none;
+}
+#gui-jie .b-shore,
+#gui-jie .b-water button {
+  color: #fff9ee;
+  gap: 9px;
+  background: linear-gradient(110deg, #0b2947de, #10293d9c);
+  border-radius: 32px;
+  border: 1px solid #fff2cb88;
+  box-shadow: 0 2px 13px #0712294d;
+  min-height: 42px;
+  padding: 9px 16px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+}
+#gui-jie .b-shore {
+  position: absolute;
+  left: 50%;
+  bottom: 17%;
+  transform: translateX(-50%);
+}
+.b-water {
+  display: flex;
+  gap: 13px;
+  position: absolute;
+  bottom: var(--below);
+  right: var(--pad);
+}
+#gui-jie .b-water button:active,
+#gui-jie .b-shore:hover {
+  background: #166477dc;
+}
+#gui-jie .b-sheet {
+  width: min(574px, 100%);
+}
+.b-travel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#gui-jie .b-travel button {
+  display: grid;
+  position: relative;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  padding: 16px 0;
+  border: 1px solid #dfb57d5c;
+  background: #ffe4c410;
+  color: #ffeac7;
+}
+#gui-jie .b-travel button:hover {
+  background: #ffe4c427;
+}
+#gui-jie .b-travel button:nth-last-child(-n + 2) {
+  background: #4ab3d228;
+  color: #abf1ff;
+}
+.b-travel i {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font: 11px Georgia;
+  color: #fadeae9c;
+}
+.b-travel b {
+  font: 600 17px var(--serif);
+  letter-spacing: 0.08em;
+}
+.b-travel small {
+  font-size: 12px;
+  color: #ffdbaccc;
+}
+.b-sense {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #eed4b0;
+  margin-top: 9px;
+}
+#gui-jie .b-sense input {
+  position: static;
+  width: 150px;
+  opacity: 1;
+  pointer-events: auto;
+  accent-color: #ffe4a6;
+}
+.b-sense output {
+  min-width: 3em;
+}
+#gui-jie[data-battle] .oj-avatar {
+  min-width: 222px;
+}
+.b-buttons button b {
+  white-space: nowrap;
+}
+/* Keep the bar on its own layer when the CSS transition ends between hits. */
+.b-enemy i,
+.b-vitals i,
+.b-boss i {
+  will-change: transform;
+}
+@media (max-width: 970px), (max-height: 560px) {
+  #gui-jie .b-hud {
+    --radius: 78px;
+  }
+  #gui-jie .b-goal {
+    gap: 12px;
+  }
+  #gui-jie .b-ledger {
+    margin-top: 3px;
+    gap: 2px;
+  }
+  .b-near {
+    font-size: 11px;
+  }
+  #gui-jie .b-help {
+    top: calc(var(--top) + 41px);
+    left: calc(var(--pad) + 88px);
+  }
+  #gui-jie .b-help button {
+    font-size: 11px;
+    min-height: 24px;
+    padding: 2px 5px;
+  }
+  #gui-jie[data-battle] .oj-avatar {
+    min-width: 175px;
+  }
+  .b-combo {
+    top: max(119px, 29%);
+  }
+  .b-travel {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  #gui-jie .b-travel button {
+    padding: 10px 0;
+  }
+  .b-travel b {
+    font-size: 15px;
+  }
+  .b-travel small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 620px) {
+  #gui-jie .b-hud {
+    --radius: 64px;
+  }
+  #gui-jie .b-goal {
+    gap: 10px;
+  }
+  #gui-jie .b-goal strong {
+    font-size: 14px;
+  }
+  #gui-jie .b-help {
+    top: calc(var(--top) + 38px);
+    left: calc(var(--pad) + 74px);
+  }
+  #gui-jie .b-help button {
+    font-size: 10px;
+  }
+  #gui-jie .b-help button svg {
+    display: none;
+  }
+  #gui-jie[data-battle] .oj-avatar {
+    min-width: 128px;
+  }
+  #gui-jie .b-combo {
+    top: calc(var(--top) + 184px);
+  }
+  .b-travel i {
+    display: none;
+  }
+  #gui-jie .b-water button {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
+@media (pointer: coarse) {
+  #gui-jie .b-radar b,
+  #gui-jie .b-shore kbd,
+  #gui-jie .b-water kbd,
+  .b-sense {
+    display: none;
+  }
+}
+
+#gui-jie .b-travel button:nth-last-child(-n + 2) {
+  grid-column: span 3;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+#gui-jie .b-travel button:nth-last-child(-n + 2) i {
+  position: static;
+}
+#gui-jie .b-travel button:nth-child(7),
+#gui-jie .b-travel button:nth-child(8) {
+  grid-column: span 3;
+}
+#gui-jie .b-travel button:nth-child(-n + 6) {
+  grid-column: span 2;
+}
+#gui-jie .b-travel {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 620px) {
+  .b-travel small {
+    font-size: 10px;
+  }
+  #gui-jie .b-travel button:nth-last-child(-n + 2) {
+    gap: 4px;
+    flex-direction: column;
+  }
+}
+@media (max-height: 520px) and (min-width: 630px) {
+  #gui-jie .b-travel {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #gui-jie .b-travel button:nth-child(n) {
+    grid-column: auto;
+    display: grid;
+    justify-content: center;
+    gap: 4px;
+  }
+  #gui-jie .b-travel button i {
+    display: none;
+  }
+}
+
+#gui-jie .b-sense input {
+  flex: 0 1 190px;
+  height: 5px;
+  border-radius: 5px;
+  background: #e8d5bb66;
+  cursor: pointer;
+  touch-action: none;
+}
+#gui-jie .b-jump {
+  display: none;
+}
+@media (pointer: coarse) {
+  #gui-jie[data-battle]:not([data-water]) .b-jump {
+    display: flex;
+    position: absolute;
+    right: calc(var(--pad) + 4px);
+    bottom: calc(var(--below) + 40px + 1.28 * var(--size));
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 100%, #465979, #1f1d2cdd);
+    border: 2px solid #ffedcf;
+    color: #fff6e1;
+    height: calc(var(--size) * 0.79);
+    width: calc(var(--size) * 0.79);
+    min-height: 34px;
+    min-width: 34px;
+  }
+  #gui-jie .b-jump svg {
+    width: 76%;
+    height: 76%;
+  }
+  #gui-jie .b-jump:active {
+    transform: scale(0.92);
+  }
+}
+#gui-jie .gj-flash {
+  z-index: 8;
+}
+#gui-jie:is([data-water], [data-battle]) .gj-flash {
+  top: 70%;
+}
+#gui-jie[data-battle] .b-announcement {
+  top: 9%;
+}
+@media (max-width: 620px) {
+  #gui-jie[data-battle] .b-announcement {
+    top: calc(var(--top) + 90px);
+  }
+}
+
+#gui-jie .g-edition {
+  text-align: center;
+  color: #ffe5ad;
+  font: 500 calc(1.03 * var(--unit))/1.2 var(--serif);
+  text-indent: 0.45em;
+  letter-spacing: 0.45em;
+  padding-top: calc(0.69 * var(--unit));
+  text-shadow: 0 2px 5px #150f24;
+}
+#gui-jie .gj-hero .g-modes {
+  margin-top: calc(1.16 * var(--unit));
+}
+#gui-jie[data-aim] button {
+  pointer-events: none !important;
+}
+body:has(#gui-jie[data-battle]) > canvas {
+  cursor: default !important;
+}
+body:has(#gui-jie[data-aim]) > canvas {
+  cursor: grabbing !important;
+}
+
+#gui-jie .wind-hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff2c8;
+  text-align: center;
+  padding: 9px 29px;
+  background: linear-gradient(90deg, transparent, #11243cb8 14%, #102338c9 84%, transparent);
+  text-shadow: 0 1px 4px #101730;
+  pointer-events: none;
+}
+#gui-jie .wind-hud strong {
+  font: 600 17px/1.43 var(--serif);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+#gui-jie .wind-hud span {
+  display: block;
+  color: #f0ffff;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+#gui-jie .wind-hud i {
+  width: 17px;
+  height: 26px;
+  display: block;
+  clip-path: polygon(
+    0 32%,
+    50% 0,
+    100% 32%,
+    54% 19%,
+    54% 86%,
+    78% 75%,
+    50% 100%,
+    22% 75%,
+    46% 86%,
+    46% 19%
+  );
+  background: #ffe09a;
+}
+#gui-jie .wind-hud[data-gust] {
+  color: #99ffeb;
+}
+#gui-jie[data-book] .wind-hud,
+#gui-jie[data-air] :is(.gj-intro, .b-shore, .b-announcement),
+#gui-jie[data-twin] [data-cmd='launch'] {
+  display: none !important;
+}
+#gui-jie .b-sheet .wind-gate {
+  color: #ffe4b8;
+  font-size: 15px;
+  margin-top: -4px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #b6935033, transparent);
+}
+#gui-jie .b-sheet .wind-gate:hover {
+  color: white;
+}
+@media (max-width: 810px), (max-height: 590px) {
+  #gui-jie .wind-hud {
+    bottom: 5%;
+    padding: 6px 14px;
+    gap: 6px;
+  }
+  #gui-jie .wind-hud strong {
+    font-size: 13px;
+  }
+  #gui-jie .wind-hud span {
+    font-size: 10px;
+  }
+  #gui-jie .b-sheet .wind-gate {
+    min-height: 27px;
+    font-size: 12px;
+  }
+  #gui-jie .b-shore {
+    font-size: 12px;
+    bottom: 25%;
+  }
+}
+@media (max-width: 580px) {
+  #gui-jie .wind-hud {
+    bottom: 29%;
+    left: 55%;
+  }
+}
+
+#gui-jie[data-twin] [data-cmd='valleywind'] {
+  display: none !important;
+}
+#gui-jie .wind-routes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+#gui-jie .gj-stop :is([data-cmd='launch'], [data-cmd='valleywind']) {
+  color: #a3ffed;
+  background: #80fbff0c;
+}
+#gui-jie[data-air] .b-buttons button:not([data-fight='basic']) {
+  opacity: 0.35;
+  pointer-events: none;
+}
+#gui-jie .b-buttons button {
+  transition: opacity 0.16s;
+}
+@media (max-width: 420px) {
+  #gui-jie .b-sheet .wind-gate {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Indicators mirror the current attack stage without hiding the weapon. */
+.b-strokes {
+  position: absolute;
+  display: flex;
+  left: 50%;
+  top: -15px;
+  gap: 7px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.b-strokes u {
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #221e30c9;
+  border: 1px solid #ffe6aabc;
+  box-shadow: 0 1px 3px #130719;
+  transition:
+    background 0.09s,
+    box-shadow 0.1s;
+}
+.b-strokes u:nth-child(2) {
+  transform: translateY(-2px) rotate(45deg);
+}
+.b-strokes [data-hit] {
+  background: #fff3ca;
+  box-shadow: 0 0 8px 1px #ffd36d;
+}
+#gui-jie .b-buttons button[data-counter]:before {
+  box-shadow:
+    0 0 14px 4px #ffb150a3,
+    0 0 0 3px #fff3b6;
+}
+.b-combo {
+  transform-origin: left center;
+  font-variant-numeric: tabular-nums;
+}
+.b-value {
+  white-space: nowrap;
+  font-size: clamp(21px, 1.82vw, 31px);
+  text-shadow:
+    0 2px 2px #142038,
+    0 0 7px #092142;
+}
+.b-value.strong {
+  color: #fff3bd;
+  text-shadow:
+    0 2px 2px #5e1b20,
+    0 0 9px #68251c;
+  font-size: clamp(26px, 2.32vw, 41px);
+}
+.b-value.strong.ice {
+  color: #ddfbff;
+  text-shadow:
+    0 2px 2px #152246,
+    0 0 9px #223798;
+}
+.b-value.assist {
+  font-size: clamp(17px, 1.37vw, 23px);
+}
+.b-value small {
+  font: 700 0.55em var(--serif);
+  margin-right: 0.26em;
+  vertical-align: middle;
+}
+@media (max-height: 550px) {
+  .b-strokes {
+    top: -10px;
+    gap: 5px;
+  }
+  .b-strokes u {
+    width: 5px;
+    height: 5px;
+  }
+  .b-sheet p {
+    font-size: 12px;
+    line-height: 1.53;
+  }
+}
+
+#gui-jie .b-buttons button i:has(.b-hand) {
+  display: block;
+  width: 84%;
+}
+#gui-jie .b-buttons .b-hand {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateY(4%);
+  filter: drop-shadow(0 0 5px #ffc05b55);
+}
+/* Keep the real pause/menu layer interactive while a burst is suspended. */
+#gui-jie[data-finale]:not([data-book]) {
+  opacity: 0 !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+#gui-jie[data-finale]:not([data-book]) * {
+  pointer-events: none !important;
+}
